@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MUSE — Influencer Relations Desk</title>
+</head>
+<body>
+<style>
+  :root {
+    --ground: #f2f3f0;
+    --surface: #fbfbfa;
+    --surface-2: #eef0ec;
+    --ink: #171b18;
+    --ink-2: #5a625c;
+    --ink-3: #8b948d;
+    --hairline: #e0e4de;
+    --accent: #175b48;
+    --accent-ink: #f4f7f4;
+    --accent-soft: #e3ece7;
+    --brass: #9a7b3f;
+    --brass-soft: #f0e9da;
+    --up: #1f7a4d;
+    --down: #b3422e;
+    --series-1: #12996b;
+    --series-2: #eda100;
+    --series-3: #5d78d6;
+    --shadow: 0 1px 2px rgba(23, 27, 24, 0.05), 0 8px 28px rgba(23, 27, 24, 0.07);
+    --drawer-shadow: -12px 0 40px rgba(23, 27, 24, 0.10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101312;
+      --surface: #171b19;
+      --surface-2: #1d2320;
+      --ink: #e9ece6;
+      --ink-2: #98a29a;
+      --ink-3: #6b756d;
+      --hairline: #262c28;
+      --accent: #3ea383;
+      --accent-ink: #0d1411;
+      --accent-soft: #1c2a24;
+      --brass: #c6a45c;
+      --brass-soft: #2a2418;
+      --up: #3fbf83;
+      --down: #e0705a;
+      --series-1: #1baf7a;
+      --series-2: #c98500;
+      --series-3: #6b85e2;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 28px rgba(0, 0, 0, 0.35);
+      --drawer-shadow: -12px 0 40px rgba(0, 0, 0, 0.5);
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #101312;
+    --surface: #171b19;
+    --surface-2: #1d2320;
+    --ink: #e9ece6;
+    --ink-2: #98a29a;
+    --ink-3: #6b756d;
+    --hairline: #262c28;
+    --accent: #3ea383;
+    --accent-ink: #0d1411;
+    --accent-soft: #1c2a24;
+    --brass: #c6a45c;
+    --brass-soft: #2a2418;
+    --up: #3fbf83;
+    --down: #e0705a;
+    --series-1: #1baf7a;
+    --series-2: #c98500;
+    --series-3: #6b85e2;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 28px rgba(0, 0, 0, 0.35);
+    --drawer-shadow: -12px 0 40px rgba(0, 0, 0, 0.5);
+  }
+  :root[data-theme="light"] {
+    --ground: #f2f3f0;
+    --surface: #fbfbfa;
+    --surface-2: #eef0ec;
+    --ink: #171b18;
+    --ink-2: #5a625c;
+    --ink-3: #8b948d;
+    --hairline: #e0e4de;
+    --accent: #175b48;
+    --accent-ink: #f4f7f4;
+    --accent-soft: #e3ece7;
+    --brass: #9a7b3f;
+    --brass-soft: #f0e9da;
+    --up: #1f7a4d;
+    --down: #b3422e;
+    --series-1: #12996b;
+    --series-2: #eda100;
+    --series-3: #5d78d6;
+    --shadow: 0 1px 2px rgba(23, 27, 24, 0.05), 0 8px 28px rgba(23, 27, 24, 0.07);
+    --drawer-shadow: -12px 0 40px rgba(23, 27, 24, 0.10);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font: 400 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .serif { font-family: Didot, "Bodoni MT", "Playfair Display", "Times New Roman", Georgia, serif; }
+  .num { font-variant-numeric: tabular-nums; }
+  button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+  button:focus-visible, input:focus-visible, tr:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .app { max-width: 1160px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* ── Masthead ─────────────────────────────── */
+  .masthead {
+    display: flex; align-items: baseline; gap: 20px; flex-wrap: wrap;
+    padding: 28px 0 20px;
+    border-bottom: 1px solid var(--ink);
+  }
+  .wordmark {
+    font-family: Didot, "Bodoni MT", "Playfair Display", "Times New Roman", Georgia, serif;
+    font-size: 34px; font-weight: 400; letter-spacing: 0.22em; margin: 0;
+  }
+  .wordmark em { font-style: italic; color: var(--accent); }
+  .masthead-role {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-2);
+  }
+  .masthead-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+  .shortlist-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; letter-spacing: 0.06em;
+    padding: 7px 14px; border: 1px solid var(--hairline); border-radius: 999px;
+    background: var(--surface); color: var(--ink-2);
+  }
+  .shortlist-pill b { color: var(--ink); font-weight: 600; }
+  .shortlist-pill .dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--brass);
+  }
+
+  /* ── KPI strip ────────────────────────────── */
+  .kpis {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+    background: var(--hairline);
+    border: 1px solid var(--hairline);
+    margin-top: 24px;
+  }
+  .kpi { background: var(--surface); padding: 18px 20px 16px; min-width: 0; }
+  .kpi-label {
+    font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--ink-2); margin-bottom: 8px;
+  }
+  .kpi-value { font-size: 28px; font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; }
+  .kpi-value small { font-size: 15px; font-weight: 500; color: var(--ink-2); }
+  .kpi-sub { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 12.5px; color: var(--ink-2); }
+  .delta { font-weight: 600; }
+  .delta.up { color: var(--up); }
+  .delta.down { color: var(--down); }
+  .kpi-spark { margin-top: 10px; }
+  .kpi-spark svg { display: block; width: 100%; height: 34px; }
+
+  /* ── Toolbar ──────────────────────────────── */
+  .toolbar {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    margin: 26px 0 14px;
+  }
+  .chip-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip {
+    font-size: 12.5px; letter-spacing: 0.03em;
+    padding: 6px 13px; border-radius: 999px;
+    border: 1px solid var(--hairline);
+    background: var(--surface); color: var(--ink-2);
+    transition: border-color 120ms ease, background 120ms ease, color 120ms ease;
+  }
+  .chip:hover { border-color: var(--ink-3); color: var(--ink); }
+  .chip[aria-pressed="true"] {
+    background: var(--accent); border-color: var(--accent); color: var(--accent-ink);
+  }
+  .chip-divider { width: 1px; align-self: stretch; background: var(--hairline); margin: 4px 4px; }
+  .search {
+    margin-left: auto;
+    display: flex; align-items: center; gap: 8px;
+    border: 1px solid var(--hairline); border-radius: 999px;
+    background: var(--surface); padding: 6px 14px;
+  }
+  .search svg { flex: none; color: var(--ink-3); }
+  .search input {
+    border: none; background: none; color: var(--ink);
+    font: inherit; font-size: 13.5px; width: 170px; outline: none;
+  }
+  .search input::placeholder { color: var(--ink-3); }
+  .sort {
+    font-size: 12.5px; color: var(--ink-2);
+    border: 1px solid var(--hairline); border-radius: 999px;
+    background: var(--surface); padding: 6px 12px;
+  }
+  .sort:hover { color: var(--ink); border-color: var(--ink-3); }
+  .sort b { color: var(--ink); font-weight: 600; }
+
+  /* ── Roster table ─────────────────────────── */
+  .roster-wrap {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow);
+    overflow-x: auto;
+  }
+  table.roster { width: 100%; border-collapse: collapse; min-width: 780px; }
+  .roster thead th {
+    font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase;
+    font-weight: 600; color: var(--ink-2); text-align: left;
+    padding: 12px 16px; border-bottom: 1px solid var(--hairline);
+    white-space: nowrap;
+  }
+  .roster thead th.r, .roster tbody td.r { text-align: right; }
+  .roster tbody tr {
+    border-bottom: 1px solid var(--hairline);
+    cursor: pointer;
+    transition: background 100ms ease;
+  }
+  .roster tbody tr:last-child { border-bottom: none; }
+  .roster tbody tr:hover { background: var(--surface-2); }
+  .roster tbody tr.active { background: var(--accent-soft); }
+  .roster td { padding: 13px 16px; vertical-align: middle; white-space: nowrap; }
+
+  .creator-cell { display: flex; align-items: center; gap: 13px; }
+  .monogram {
+    flex: none; width: 40px; height: 40px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-family: Didot, "Bodoni MT", "Playfair Display", "Times New Roman", Georgia, serif;
+    font-size: 16px; letter-spacing: 0.04em;
+    color: var(--accent-ink);
+  }
+  .monogram.t0 { background: var(--accent); }
+  .monogram.t1 { background: var(--brass); color: #fff; }
+  .monogram.t2 { background: var(--ink); color: var(--ground); }
+  .creator-name {
+    font-family: Didot, "Bodoni MT", "Playfair Display", "Times New Roman", Georgia, serif;
+    font-size: 16.5px; line-height: 1.2;
+  }
+  .creator-handle { font-size: 12px; color: var(--ink-2); margin-top: 1px; }
+  .niche { font-size: 13px; color: var(--ink-2); }
+  .platform { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--ink-2); }
+  .platform svg { color: var(--ink-3); }
+
+  .tier {
+    display: inline-block; font-size: 10.5px; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 3px 9px; border-radius: 3px;
+  }
+  .tier.marquee { background: var(--brass-soft); color: var(--brass); border: 1px solid var(--brass); }
+  .tier.established { background: var(--accent-soft); color: var(--accent); border: 1px solid transparent; }
+  .tier.rising { background: none; color: var(--ink-2); border: 1px dashed var(--ink-3); }
+
+  .fit { display: flex; align-items: center; gap: 9px; justify-content: flex-end; }
+  .fit-meter {
+    width: 56px; height: 4px; border-radius: 2px; background: var(--surface-2);
+    overflow: hidden;
+  }
+  .fit-meter i { display: block; height: 100%; background: var(--accent); border-radius: 2px; }
+  .fit-val { font-size: 13px; font-weight: 600; min-width: 26px; }
+
+  .empty {
+    padding: 48px 24px; text-align: center; color: var(--ink-2); font-size: 14px;
+  }
+  .empty .serif { font-size: 20px; display: block; margin-bottom: 6px; color: var(--ink); }
+
+  /* ── Drawer ───────────────────────────────── */
+  .drawer-scrim {
+    position: fixed; inset: 0; background: rgba(10, 12, 10, 0.35);
+    opacity: 0; pointer-events: none; transition: opacity 200ms ease;
+    z-index: 40;
+  }
+  .drawer-scrim.open { opacity: 1; pointer-events: auto; }
+  .drawer {
+    position: fixed; top: 0; right: 0; bottom: 0;
+    width: min(430px, 100vw);
+    background: var(--surface);
+    border-left: 1px solid var(--hairline);
+    box-shadow: var(--drawer-shadow);
+    transform: translateX(102%);
+    transition: transform 240ms cubic-bezier(0.22, 0.8, 0.3, 1);
+    z-index: 50;
+    overflow-y: auto;
+    padding: 26px 28px 40px;
+  }
+  .drawer.open { transform: translateX(0); }
+  @media (prefers-reduced-motion: reduce) {
+    .drawer, .drawer-scrim, .chip { transition: none; }
+  }
+  .drawer-close {
+    position: absolute; top: 18px; right: 20px;
+    width: 32px; height: 32px; border-radius: 50%;
+    display: grid; place-items: center;
+    color: var(--ink-2); border: 1px solid var(--hairline);
+  }
+  .drawer-close:hover { color: var(--ink); border-color: var(--ink-3); }
+
+  .drawer .monogram { width: 62px; height: 62px; font-size: 24px; }
+  .drawer-name {
+    font-family: Didot, "Bodoni MT", "Playfair Display", "Times New Roman", Georgia, serif;
+    font-size: 27px; font-weight: 400; margin: 14px 0 2px; line-height: 1.15;
+    text-wrap: balance;
+  }
+  .drawer-meta { font-size: 13px; color: var(--ink-2); }
+  .drawer-meta b { color: var(--ink); font-weight: 500; }
+  .drawer-tierline { margin-top: 12px; display: flex; gap: 8px; align-items: center; }
+
+  .drawer-section { margin-top: 26px; }
+  .drawer-h {
+    font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--ink-2); font-weight: 600;
+    padding-bottom: 8px; border-bottom: 1px solid var(--hairline); margin-bottom: 12px;
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .drawer-h span.val { color: var(--ink); font-size: 13px; letter-spacing: 0; text-transform: none; }
+
+  .trend-wrap { position: relative; }
+  .trend-wrap svg { display: block; width: 100%; height: 96px; }
+  .trend-tip {
+    position: absolute; pointer-events: none;
+    background: var(--ink); color: var(--ground);
+    font-size: 11.5px; padding: 4px 8px; border-radius: 4px;
+    transform: translate(-50%, -130%);
+    white-space: nowrap; display: none;
+  }
+  .trend-tip b { font-variant-numeric: tabular-nums; }
+
+  .split-bar { display: flex; height: 14px; gap: 2px; border-radius: 3px; overflow: hidden; }
+  .split-bar i { display: block; height: 100%; }
+  .split-legend { display: flex; gap: 18px; margin-top: 10px; flex-wrap: wrap; }
+  .split-legend .item { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--ink-2); }
+  .split-legend .swatch { width: 9px; height: 9px; border-radius: 2px; }
+  .split-legend b { color: var(--ink); font-weight: 600; }
+
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--hairline); border: 1px solid var(--hairline); }
+  .stat-grid > div { background: var(--surface); padding: 12px 14px; }
+  .stat-grid .k { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+  .stat-grid .v { font-size: 17px; font-weight: 600; margin-top: 3px; }
+
+  .collab { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--hairline); font-size: 13.5px; }
+  .collab:last-child { border-bottom: none; }
+  .collab .when { color: var(--ink-3); font-size: 12px; }
+
+  .cta {
+    margin-top: 28px; width: 100%;
+    padding: 13px; text-align: center;
+    background: var(--accent); color: var(--accent-ink);
+    font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    transition: filter 120ms ease;
+  }
+  .cta:hover { filter: brightness(1.08); }
+  .cta.listed { background: none; color: var(--accent); border: 1px solid var(--accent); }
+
+  @media (max-width: 860px) {
+    .kpis { grid-template-columns: 1fr 1fr; }
+    .search { margin-left: 0; width: 100%; }
+    .search input { width: 100%; }
+  }
+</style>
+
+<div class="app">
+  <header class="masthead">
+    <h1 class="wordmark">M<em>U</em>SE</h1>
+    <span class="masthead-role">Influencer Relations — Desk</span>
+    <div class="masthead-right">
+      <span class="shortlist-pill"><span class="dot"></span>Shortlist <b id="shortlist-count">0</b></span>
+    </div>
+  </header>
+
+  <section class="kpis" aria-label="Roster summary">
+    <div class="kpi">
+      <div class="kpi-label">Roster</div>
+      <div class="kpi-value num" id="kpi-roster">12</div>
+      <div class="kpi-sub">creators under management</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Avg. engagement</div>
+      <div class="kpi-value num">4.7<small>%</small></div>
+      <div class="kpi-sub"><span class="delta up num">▲ 0.3 pt</span> vs last quarter</div>
+      <div class="kpi-spark" id="kpi-spark"></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Active campaigns</div>
+      <div class="kpi-value num">6</div>
+      <div class="kpi-sub">2 in creative review</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Combined reach</div>
+      <div class="kpi-value num">38.4<small>M</small></div>
+      <div class="kpi-sub"><span class="delta up num">▲ 1.9M</span> this quarter</div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <div class="chip-group" id="platform-chips" role="group" aria-label="Filter by platform">
+      <button class="chip" data-platform="all" aria-pressed="true">All platforms</button>
+      <button class="chip" data-platform="Instagram" aria-pressed="false">Instagram</button>
+      <button class="chip" data-platform="TikTok" aria-pressed="false">TikTok</button>
+      <button class="chip" data-platform="YouTube" aria-pressed="false">YouTube</button>
+    </div>
+    <div class="chip-divider"></div>
+    <div class="chip-group" id="tier-chips" role="group" aria-label="Filter by tier">
+      <button class="chip" data-tier="all" aria-pressed="true">All tiers</button>
+      <button class="chip" data-tier="Marquee" aria-pressed="false">Marquee</button>
+      <button class="chip" data-tier="Established" aria-pressed="false">Established</button>
+      <button class="chip" data-tier="Rising" aria-pressed="false">Rising</button>
+    </div>
+    <button class="sort" id="sort-btn" title="Change sort order">Sort · <b id="sort-label">Fit score</b></button>
+    <label class="search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg>
+      <input type="search" id="search" placeholder="Search name, handle, niche…" aria-label="Search roster">
+    </label>
+  </div>
+
+  <div class="roster-wrap">
+    <table class="roster">
+      <thead>
+        <tr>
+          <th>Creator</th>
+          <th>Niche</th>
+          <th>Platform</th>
+          <th class="r">Followers</th>
+          <th class="r">Engagement</th>
+          <th>Tier</th>
+          <th class="r">Brand fit</th>
+        </tr>
+      </thead>
+      <tbody id="roster-body"></tbody>
+    </table>
+    <div class="empty" id="empty" hidden>
+      <span class="serif">No creators match.</span>
+      Adjust the filters or clear the search to see the full roster.
+    </div>
+  </div>
+</div>
+
+<div class="drawer-scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Creator profile" aria-hidden="true"></aside>
+
+<script>
+(function () {
+  "use strict";
+
+  // Engagement history: 12 weekly points per creator (%)
+  var CREATORS = [
+    { id: 1,  name: "Leïla Marchand",   handle: "@leila.marchand", niche: "Fashion",  city: "Paris",       platform: "Instagram", followers: 2840000, eng: 5.2, delta:  0.4, tier: "Marquee",     fit: 96, avgViews: "812K", rate: "$18,500", campaigns: 14, response: "4 h",
+      trend: [4.1, 4.3, 4.2, 4.6, 4.5, 4.8, 4.7, 5.0, 4.9, 5.1, 5.0, 5.2], audience: [46, 38, 16],
+      collabs: [["Maison Verre — Autumn Editorial", "May 2026"], ["Atelier Noor — Launch Film", "Feb 2026"], ["Hôtel Lumen — Residency", "Nov 2025"]] },
+    { id: 2,  name: "Dario Ferretti",   handle: "@darioferretti", niche: "Menswear", city: "Milan",       platform: "Instagram", followers: 1230000, eng: 4.4, delta:  0.2, tier: "Established", fit: 91, avgViews: "356K", rate: "$9,200",  campaigns: 9,  response: "6 h",
+      trend: [3.9, 4.0, 4.2, 4.1, 4.0, 4.3, 4.2, 4.4, 4.3, 4.5, 4.4, 4.4], audience: [41, 40, 19],
+      collabs: [["Sartoria Blu — Capsule", "Apr 2026"], ["Corso Uno — Lookbook", "Jan 2026"]] },
+    { id: 3,  name: "Amara Okafor",     handle: "@amaraokafor",   niche: "Beauty",   city: "London",      platform: "TikTok",    followers: 4620000, eng: 7.8, delta:  1.1, tier: "Marquee",     fit: 94, avgViews: "2.1M", rate: "$22,000", campaigns: 11, response: "3 h",
+      trend: [5.9, 6.2, 6.4, 6.1, 6.8, 7.0, 6.7, 7.2, 7.5, 7.3, 7.6, 7.8], audience: [58, 31, 11],
+      collabs: [["Velvet Rituals — Serum Drop", "Jun 2026"], ["Maison Verre — Fragrance", "Mar 2026"], ["Studio Ondine — Tutorial Series", "Dec 2025"]] },
+    { id: 4,  name: "Jonas Lindqvist",  handle: "@jonaslind",     niche: "Travel",   city: "Stockholm",   platform: "YouTube",   followers: 1870000, eng: 3.6, delta: -0.2, tier: "Established", fit: 84, avgViews: "640K", rate: "$14,000", campaigns: 7,  response: "12 h",
+      trend: [4.0, 3.9, 4.1, 3.8, 3.9, 3.7, 3.8, 3.6, 3.7, 3.5, 3.7, 3.6], audience: [33, 42, 25],
+      collabs: [["Hôtel Lumen — Nordic Series", "May 2026"], ["Fjell & Co — Expedition", "Oct 2025"]] },
+    { id: 5,  name: "Sofía Reyes-Marín", handle: "@sofiareyesm",  niche: "Fitness",  city: "Mexico City", platform: "Instagram", followers: 3110000, eng: 5.9, delta:  0.6, tier: "Marquee",     fit: 89, avgViews: "944K", rate: "$16,800", campaigns: 12, response: "5 h",
+      trend: [4.8, 5.0, 5.1, 4.9, 5.3, 5.2, 5.5, 5.4, 5.7, 5.6, 5.8, 5.9], audience: [49, 37, 14],
+      collabs: [["Forma Athletica — Spring", "Jun 2026"], ["Pura Vida Club — Retreat", "Feb 2026"]] },
+    { id: 6,  name: "Kenji Yamamoto",   handle: "@kenji.frames",  niche: "Tech",     city: "Tokyo",       platform: "YouTube",   followers: 2540000, eng: 4.1, delta:  0.1, tier: "Established", fit: 82, avgViews: "1.3M", rate: "$19,500", campaigns: 8,  response: "8 h",
+      trend: [3.8, 3.9, 3.7, 4.0, 3.9, 4.1, 4.0, 4.2, 4.0, 4.1, 4.2, 4.1], audience: [38, 44, 18],
+      collabs: [["Lumen Devices — Review Film", "Apr 2026"], ["Kado Audio — Launch", "Dec 2025"]] },
+    { id: 7,  name: "Isabelle Fontaine", handle: "@isafontaine",  niche: "Food",     city: "Lyon",        platform: "TikTok",    followers: 980000,  eng: 6.4, delta:  0.8, tier: "Rising",      fit: 88, avgViews: "420K", rate: "$4,800",  campaigns: 4,  response: "2 h",
+      trend: [4.6, 4.9, 5.1, 5.0, 5.4, 5.6, 5.5, 5.9, 6.0, 6.2, 6.1, 6.4], audience: [52, 34, 14],
+      collabs: [["Table d'Or — Tasting Series", "May 2026"]] },
+    { id: 8,  name: "Marcus Bell",      handle: "@marcusbell",    niche: "Lifestyle", city: "New York",   platform: "Instagram", followers: 5230000, eng: 3.9, delta: -0.3, tier: "Marquee",     fit: 86, avgViews: "1.1M", rate: "$24,000", campaigns: 16, response: "9 h",
+      trend: [4.5, 4.4, 4.3, 4.4, 4.2, 4.1, 4.2, 4.0, 4.1, 3.9, 4.0, 3.9], audience: [36, 41, 23],
+      collabs: [["Atelier Noor — City Stories", "Jun 2026"], ["Hôtel Lumen — Penthouse", "Mar 2026"], ["Corso Uno — Denim", "Jan 2026"]] },
+    { id: 9,  name: "Priya Nair",       handle: "@priya.nair",    niche: "Beauty",   city: "Mumbai",      platform: "Instagram", followers: 1640000, eng: 5.5, delta:  0.5, tier: "Established", fit: 92, avgViews: "510K", rate: "$7,600",  campaigns: 6,  response: "4 h",
+      trend: [4.4, 4.6, 4.7, 4.9, 4.8, 5.0, 5.1, 5.0, 5.3, 5.2, 5.4, 5.5], audience: [55, 33, 12],
+      collabs: [["Velvet Rituals — Bridal Edit", "Apr 2026"], ["Studio Ondine — Masterclass", "Nov 2025"]] },
+    { id: 10, name: "Théo Girard",      handle: "@theogirard",    niche: "Fashion",  city: "Antwerp",     platform: "TikTok",    followers: 720000,  eng: 8.2, delta:  1.4, tier: "Rising",      fit: 93, avgViews: "580K", rate: "$3,900",  campaigns: 3,  response: "1 h",
+      trend: [5.2, 5.6, 5.9, 6.2, 6.0, 6.6, 6.9, 7.2, 7.5, 7.8, 8.0, 8.2], audience: [61, 29, 10],
+      collabs: [["Sartoria Blu — Street Capsule", "Jun 2026"]] },
+    { id: 11, name: "Nadia El-Sayed",   handle: "@nadia.els",     niche: "Travel",   city: "Dubai",       platform: "Instagram", followers: 2210000, eng: 4.8, delta:  0.3, tier: "Established", fit: 87, avgViews: "690K", rate: "$11,400", campaigns: 10, response: "7 h",
+      trend: [4.2, 4.3, 4.5, 4.4, 4.6, 4.5, 4.7, 4.6, 4.8, 4.7, 4.9, 4.8], audience: [44, 39, 17],
+      collabs: [["Hôtel Lumen — Desert Suite", "May 2026"], ["Meridian Air — First Class", "Feb 2026"]] },
+    { id: 12, name: "Elias Weber",      handle: "@eliasweber",    niche: "Fitness",  city: "Berlin",      platform: "YouTube",   followers: 1450000, eng: 4.2, delta:  0.2, tier: "Rising",      fit: 79, avgViews: "480K", rate: "$6,200",  campaigns: 5,  response: "10 h",
+      trend: [3.6, 3.7, 3.9, 3.8, 4.0, 3.9, 4.1, 4.0, 4.2, 4.1, 4.3, 4.2], audience: [40, 43, 17],
+      collabs: [["Forma Athletica — Strength Series", "Mar 2026"]] }
+  ];
+
+  var SORTS = [
+    { key: "fit",       label: "Fit score",  fn: function (a, b) { return b.fit - a.fit; } },
+    { key: "followers", label: "Followers",  fn: function (a, b) { return b.followers - a.followers; } },
+    { key: "eng",       label: "Engagement", fn: function (a, b) { return b.eng - a.eng; } }
+  ];
+
+  var state = { platform: "all", tier: "all", query: "", sort: 0, shortlist: {}, activeId: null };
+
+  var body = document.getElementById("roster-body");
+  var emptyEl = document.getElementById("empty");
+  var drawer = document.getElementById("drawer");
+  var scrim = document.getElementById("scrim");
+
+  function fmtFollowers(n) {
+    return n >= 1000000 ? (n / 1000000).toFixed(n >= 10000000 ? 0 : 1) + "M" : Math.round(n / 1000) + "K";
+  }
+
+  function initials(name) {
+    var parts = name.split(" ");
+    return parts[0][0] + parts[parts.length - 1][0];
+  }
+
+  var platformIcon = {
+    Instagram: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"></circle></svg>',
+    TikTok: '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15 3v9.5a4 4 0 1 1-3-3.87V6.1a7 7 0 1 0 5.5 6.85V8.2A6.3 6.3 0 0 0 21 9.4V6.6A4.6 4.6 0 0 1 17.5 3z"></path></svg>',
+    YouTube: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 22.4 12 31 31 0 0 0 22 8.2zM10 15V9l5.2 3z"></path></svg>'
+  };
+
+  function visibleCreators() {
+    var q = state.query.toLowerCase();
+    var list = CREATORS.filter(function (c) {
+      if (state.platform !== "all" && c.platform !== state.platform) return false;
+      if (state.tier !== "all" && c.tier !== state.tier) return false;
+      if (q && (c.name + " " + c.handle + " " + c.niche).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+    return list.sort(SORTS[state.sort].fn);
+  }
+
+  function render() {
+    var list = visibleCreators();
+    emptyEl.hidden = list.length > 0;
+    body.innerHTML = list.map(function (c, i) {
+      var deltaCls = c.delta >= 0 ? "up" : "down";
+      var deltaSym = c.delta >= 0 ? "▲" : "▼";
+      return '<tr tabindex="0" data-id="' + c.id + '"' + (c.id === state.activeId ? ' class="active"' : "") + ">" +
+        '<td><div class="creator-cell">' +
+          '<div class="monogram t' + (c.id % 3) + '">' + initials(c.name) + "</div>" +
+          '<div><div class="creator-name">' + c.name + "</div>" +
+          '<div class="creator-handle">' + c.handle + "</div></div>" +
+        "</div></td>" +
+        '<td class="niche">' + c.niche + "</td>" +
+        '<td><span class="platform">' + platformIcon[c.platform] + c.platform + "</span></td>" +
+        '<td class="r num">' + fmtFollowers(c.followers) + "</td>" +
+        '<td class="r num">' + c.eng.toFixed(1) + '% <span class="delta ' + deltaCls + '">' + deltaSym + Math.abs(c.delta).toFixed(1) + "</span></td>" +
+        '<td><span class="tier ' + c.tier.toLowerCase() + '">' + c.tier + "</span></td>" +
+        '<td class="r"><div class="fit"><div class="fit-meter"><i style="width:' + c.fit + '%"></i></div><span class="fit-val num">' + c.fit + "</span></div></td>" +
+      "</tr>";
+    }).join("");
+    document.getElementById("kpi-roster").textContent = list.length;
+  }
+
+  // ── Sparkline / trend chart ────────────────
+  function sparkSVG(values, w, h, opts) {
+    opts = opts || {};
+    var pad = opts.pad || 3;
+    var min = Math.min.apply(null, values), max = Math.max.apply(null, values);
+    var span = (max - min) || 1;
+    var pts = values.map(function (v, i) {
+      return [
+        pad + (i / (values.length - 1)) * (w - pad * 2),
+        h - pad - ((v - min) / span) * (h - pad * 2)
+      ];
+    });
+    var line = pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ");
+    var area = line + " L" + pts[pts.length - 1][0].toFixed(1) + "," + (h - 1) + " L" + pts[0][0].toFixed(1) + "," + (h - 1) + " Z";
+    var last = pts[pts.length - 1];
+    return {
+      pts: pts,
+      svg: '<svg viewBox="0 0 ' + w + " " + h + '" preserveAspectRatio="none" role="img" aria-label="' + (opts.label || "trend") + '">' +
+        '<path d="' + area + '" fill="var(--series-1)" opacity="0.13"></path>' +
+        '<path d="' + line + '" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>' +
+        '<circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="2.6" fill="var(--series-1)"></circle>' +
+      "</svg>"
+    };
+  }
+
+  document.getElementById("kpi-spark").innerHTML =
+    sparkSVG([4.2, 4.3, 4.1, 4.4, 4.5, 4.4, 4.6, 4.5, 4.7, 4.6, 4.7, 4.7], 220, 34, { label: "average engagement, last 12 weeks" }).svg;
+
+  // ── Drawer ─────────────────────────────────
+  function openDrawer(id) {
+    var c = CREATORS.filter(function (x) { return x.id === id; })[0];
+    if (!c) return;
+    state.activeId = id;
+
+    var listed = !!state.shortlist[id];
+    var spark = sparkSVG(c.trend, 380, 96, { pad: 6, label: "engagement, last 12 weeks" });
+    var segs = [
+      { label: "18–24", val: c.audience[0], color: "var(--series-1)" },
+      { label: "25–34", val: c.audience[1], color: "var(--series-2)" },
+      { label: "35+",   val: c.audience[2], color: "var(--series-3)" }
+    ];
+
+    drawer.innerHTML =
+      '<button class="drawer-close" id="drawer-close" aria-label="Close profile">' +
+        '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"></line><line x1="19" y1="5" x2="5" y2="19"></line></svg>' +
+      "</button>" +
+      '<div class="monogram t' + (c.id % 3) + '">' + initials(c.name) + "</div>" +
+      '<h2 class="drawer-name">' + c.name + "</h2>" +
+      '<div class="drawer-meta">' + c.handle + " · <b>" + c.niche + "</b> · " + c.city + " · " + c.platform + "</div>" +
+      '<div class="drawer-tierline"><span class="tier ' + c.tier.toLowerCase() + '">' + c.tier + '</span>' +
+        '<span class="drawer-meta num"><b>' + fmtFollowers(c.followers) + "</b> followers</span></div>" +
+
+      '<div class="drawer-section">' +
+        '<div class="drawer-h">Engagement · 12 weeks <span class="val num">' + c.eng.toFixed(1) + "% now</span></div>" +
+        '<div class="trend-wrap" id="trend-wrap">' + spark.svg + '<div class="trend-tip" id="trend-tip"></div></div>' +
+      "</div>" +
+
+      '<div class="drawer-section">' +
+        '<div class="drawer-h">Audience age split</div>' +
+        '<div class="split-bar" role="img" aria-label="Audience: ' + segs.map(function (s) { return s.label + " " + s.val + "%"; }).join(", ") + '">' +
+          segs.map(function (s) { return '<i style="width:' + s.val + "%;background:" + s.color + '"></i>'; }).join("") +
+        "</div>" +
+        '<div class="split-legend">' +
+          segs.map(function (s) {
+            return '<span class="item"><span class="swatch" style="background:' + s.color + '"></span>' + s.label + ' <b class="num">' + s.val + "%</b></span>";
+          }).join("") +
+        "</div>" +
+      "</div>" +
+
+      '<div class="drawer-section">' +
+        '<div class="drawer-h">Commercials</div>' +
+        '<div class="stat-grid">' +
+          '<div><div class="k">Avg. views / post</div><div class="v num">' + c.avgViews + "</div></div>" +
+          '<div><div class="k">Rate / campaign</div><div class="v num">' + c.rate + "</div></div>" +
+          '<div><div class="k">Campaigns delivered</div><div class="v num">' + c.campaigns + "</div></div>" +
+          '<div><div class="k">Median response</div><div class="v num">' + c.response + "</div></div>" +
+        "</div>" +
+      "</div>" +
+
+      '<div class="drawer-section">' +
+        '<div class="drawer-h">Recent collaborations</div>' +
+        c.collabs.map(function (col) {
+          return '<div class="collab"><span>' + col[0] + '</span><span class="when">' + col[1] + "</span></div>";
+        }).join("") +
+      "</div>" +
+
+      '<button class="cta' + (listed ? " listed" : "") + '" id="cta">' + (listed ? "On shortlist — remove" : "Add to campaign shortlist") + "</button>";
+
+    drawer.classList.add("open");
+    drawer.setAttribute("aria-hidden", "false");
+    scrim.classList.add("open");
+    render();
+
+    document.getElementById("drawer-close").addEventListener("click", closeDrawer);
+    document.getElementById("cta").addEventListener("click", function () {
+      if (state.shortlist[id]) delete state.shortlist[id];
+      else state.shortlist[id] = true;
+      document.getElementById("shortlist-count").textContent = Object.keys(state.shortlist).length;
+      openDrawer(id);
+    });
+
+    // hover tooltip on the trend chart
+    var wrap = document.getElementById("trend-wrap");
+    var tip = document.getElementById("trend-tip");
+    wrap.addEventListener("mousemove", function (e) {
+      var r = wrap.getBoundingClientRect();
+      var fx = (e.clientX - r.left) / r.width * 380;
+      var best = 0, bd = Infinity;
+      spark.pts.forEach(function (p, i) {
+        var d = Math.abs(p[0] - fx);
+        if (d < bd) { bd = d; best = i; }
+      });
+      var p = spark.pts[best];
+      tip.style.display = "block";
+      tip.style.left = (p[0] / 380 * r.width) + "px";
+      tip.style.top = (p[1] / 96 * r.height) + "px";
+      tip.innerHTML = "Wk " + (best + 1) + " · <b>" + c.trend[best].toFixed(1) + "%</b>";
+    });
+    wrap.addEventListener("mouseleave", function () { tip.style.display = "none"; });
+  }
+
+  function closeDrawer() {
+    state.activeId = null;
+    drawer.classList.remove("open");
+    drawer.setAttribute("aria-hidden", "true");
+    scrim.classList.remove("open");
+    render();
+  }
+
+  scrim.addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && drawer.classList.contains("open")) closeDrawer();
+  });
+
+  // ── Events ─────────────────────────────────
+  body.addEventListener("click", function (e) {
+    var tr = e.target.closest("tr[data-id]");
+    if (tr) openDrawer(parseInt(tr.getAttribute("data-id"), 10));
+  });
+  body.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var tr = e.target.closest("tr[data-id]");
+    if (tr) { e.preventDefault(); openDrawer(parseInt(tr.getAttribute("data-id"), 10)); }
+  });
+
+  function wireChips(containerId, attr, stateKey) {
+    var el = document.getElementById(containerId);
+    el.addEventListener("click", function (e) {
+      var btn = e.target.closest(".chip");
+      if (!btn) return;
+      state[stateKey] = btn.getAttribute(attr);
+      el.querySelectorAll(".chip").forEach(function (ch) {
+        ch.setAttribute("aria-pressed", ch === btn ? "true" : "false");
+      });
+      render();
+    });
+  }
+  wireChips("platform-chips", "data-platform", "platform");
+  wireChips("tier-chips", "data-tier", "tier");
+
+  document.getElementById("search").addEventListener("input", function (e) {
+    state.query = e.target.value.trim();
+    render();
+  });
+
+  document.getElementById("sort-btn").addEventListener("click", function () {
+    state.sort = (state.sort + 1) % SORTS.length;
+    document.getElementById("sort-label").textContent = SORTS[state.sort].label;
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
