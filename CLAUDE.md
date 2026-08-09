@@ -14,6 +14,23 @@ Python or each other's dependency sets. **When a future task needs any of the
 capabilities below, automatically use the corresponding installed environment
 instead of re-installing or calling the system Python.**
 
+### Readiness status (are they ready to use?)
+
+| Tool | Import/init | Model weights | Runs inference? |
+|------|-------------|---------------|-----------------|
+| **Instaloader** | ✅ | none required | ✅ **Ready** (public data; login use needs your credentials) |
+| **InsightFace** | ✅ | `buffalo_l` downloaded & verified | ✅ **Ready** (full pipeline runs on CPU) |
+| **M3Inference** | ✅ | ⚠️ not fetched in this container | ⏳ **Import-ready**; needs weights (see note) |
+
+- Verify anytime: `bash scripts/smoke_test.sh` (imports) or
+  `bash scripts/smoke_test.sh --full` (real inference where models are present).
+- Fetch model files: `bash scripts/fetch_models.sh`.
+- **M3Inference weights** (`~/m3/models/*.mdl`) are hosted only on
+  `nlp.stanford.edu` / `blablablab.si.umich.edu`, which the cloud container's
+  egress policy blocks. On your Mac they auto-download on first
+  `M3Inference(...)` call, or run `scripts/fetch_models.sh`. Nothing else is
+  needed to make it ready there.
+
 ### Repository locations
 
 The upstream repositories are cloned (shallow) under `github-repos/` at the
@@ -83,10 +100,11 @@ Reproduce all of the above with `bash scripts/setup_tools.sh`.
   so torch was installed from PyPI. On macOS, PyPI already serves a CPU/MPS
   build, so `scripts/setup_tools.sh` works there too. `numpy` is pinned `<2`
   because torch 2.2.2 predates NumPy 2.0.
-- **InsightFace models are NOT downloaded.** Instantiating
-  `FaceAnalysis(name='buffalo_l')` auto-downloads a ~300 MB model pack on first
-  use. This is deliberately avoided until a task genuinely needs it. Models
-  land in `~/.insightface/models/` when first requested.
+- **InsightFace `buffalo_l` is downloaded and verified** (in
+  `~/.insightface/models/buffalo_l/`, ~326 MB: detection, recognition,
+  genderage, 2D & 3D landmark models). The full pipeline was confirmed to load
+  and run inference on CPU. Other model packs (e.g. `antelopev2`) download on
+  demand from GitHub Releases when first requested.
 - **Environment verified on Linux (x86_64).** This workspace was provisioned in
   a Linux cloud container. On the target Mac, re-run `scripts/setup_tools.sh`;
   the recipe is macOS-compatible, but InsightFace/onnxruntime wheels and the
@@ -106,3 +124,11 @@ the upstream repositories — put it under `scripts/` (as
 `scripts/setup_tools.sh` and `scripts/smoke_test.sh` do). Never edit files
 inside `github-repos/**`; the one intentional exception is M3Inference being
 installed *editable* from its own unmodified source.
+
+### Helper scripts (all live in `scripts/`, outside the upstream repos)
+
+- `scripts/setup_tools.sh` — clone repos + build the three venvs (idempotent).
+- `scripts/fetch_models.sh` — download InsightFace `buffalo_l` and M3Inference
+  weights so the tools can run inference, not just import.
+- `scripts/smoke_test.sh [--full]` — safe import checks, plus real inference on
+  synthetic/fake inputs with `--full` when models are present.
