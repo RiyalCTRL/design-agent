@@ -1,0 +1,14 @@
+# Python virtual environments for the bundled OSINT/CV tools (see CLAUDE.md).
+# These are large and machine-specific — recreate them with scripts/setup_tools.sh.
+.venvs/
+
+# Locally cloned upstream repositories (instaloader, m3inference, insightface).
+# They carry their own .git and must NOT be committed into this repo.
+# scripts/setup_tools.sh (re)clones them on demand.
+github-repos/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
