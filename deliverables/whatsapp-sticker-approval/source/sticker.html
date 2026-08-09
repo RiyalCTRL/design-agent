@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<style>
+  @font-face {
+    font-family: 'Almarai';
+    src: url('fonts/Almarai-ExtraBold.ttf') format('truetype');
+    font-weight: 800;
+  }
+  @font-face {
+    font-family: 'Almarai';
+    src: url('fonts/Almarai-Bold.ttf') format('truetype');
+    font-weight: 700;
+  }
+  @font-face {
+    font-family: 'Amiri';
+    src: url('fonts/Amiri-Bold.ttf') format('truetype');
+    font-weight: 700;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 512px;
+    height: 512px;
+    background: transparent;
+    overflow: hidden;
+  }
+
+  .card {
+    position: absolute;
+    inset: 12px;
+    background: #ffffff;
+    border-radius: 46px;
+    box-shadow:
+      0 0 0 1px rgba(20, 22, 26, 0.10),
+      0 10px 28px rgba(20, 22, 26, 0.18);
+  }
+
+  .frame {
+    position: absolute;
+    inset: 15px;
+    border: 2.5px solid #14161a;
+    border-radius: 33px;
+  }
+  .frame-inner {
+    position: absolute;
+    inset: 21px;
+    border: 1px solid rgba(20, 22, 26, 0.55);
+    border-radius: 28px;
+  }
+
+  .content {
+    position: absolute;
+    inset: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 34px 30px 30px;
+  }
+
+  .heading {
+    font-family: 'Almarai';
+    font-weight: 800;
+    font-size: 57px;
+    line-height: 1.0;
+    color: #14161a;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    margin-top: 16px;
+  }
+  .ornament .rule {
+    width: 118px;
+    height: 2px;
+    background: #14161a;
+  }
+  .ornament .diamond {
+    width: 8px;
+    height: 8px;
+    background: #14161a;
+    transform: rotate(45deg);
+  }
+
+  .signature {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 2px;
+  }
+
+  .name-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .name-rule {
+    width: 210px;
+    height: 1px;
+    background: rgba(20, 22, 26, 0.45);
+  }
+  .name {
+    font-family: 'Amiri';
+    font-weight: 700;
+    font-size: 46px;
+    line-height: 1.25;
+    color: #14161a;
+    text-align: center;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="frame"></div>
+    <div class="frame-inner"></div>
+    <div class="content">
+      <div>
+        <div class="heading">يعتمد / لا مانع</div>
+        <div class="ornament">
+          <div class="rule"></div>
+          <div class="diamond"></div>
+          <div class="rule"></div>
+        </div>
+      </div>
+
+      <div class="signature">
+        <svg width="356" height="178" viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="#14161a" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="rotate(-3 180 90)">
+            <!-- grand enclosing ellipse, hand-momentum overlap at the end -->
+            <path d="M 318 68
+                     C 300 26 222 8 150 16
+                     C 76 24 24 60 30 104
+                     C 36 150 126 172 206 165
+                     C 282 158 330 126 323 86
+                     C 320 71 310 61 296 54"
+                  stroke-width="5"/>
+            <!-- meem loop at the start of the hand's run -->
+            <path d="M 128 132
+                     C 118 143 102 141 102 129
+                     C 102 118 118 116 126 126
+                     C 129 130 130 133 129 136"
+                  stroke-width="6"/>
+            <!-- tall rising flourish with a curled crest -->
+            <path d="M 129 136
+                     C 132 110 146 62 172 40
+                     C 186 29 200 36 193 53
+                     C 184 77 160 108 146 132"
+                  stroke-width="9"/>
+            <!-- fast parallel echo stroke -->
+            <path d="M 165 138
+                     C 171 114 188 74 212 50"
+                  stroke-width="5"/>
+            <!-- long tail sweeping right, ending in a confident upward flick -->
+            <path d="M 146 132
+                     C 158 146 196 152 238 146
+                     C 262 142 278 134 287 122
+                     C 291 116 293 110 292 104"
+                  stroke-width="7"/>
+            <!-- the two dots of the yaa, resting under the tail -->
+            <circle cx="206" cy="159" r="4.4" fill="#14161a" stroke="none"/>
+            <circle cx="222" cy="156" r="4.4" fill="#14161a" stroke="none"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="name-block">
+        <div class="name-rule"></div>
+        <div class="name">السيد / محمد ريال</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
