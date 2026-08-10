@@ -1,0 +1,1040 @@
+<title>وثيقة رسائل الأردن في دافوس — المحاور غير السياسية</title>
+<style>
+  /* ─────────────────────────────────────────────
+     Palette: alpine snow-shadow × Dead Sea mineral × Petra sandstone
+     ───────────────────────────────────────────── */
+  :root {
+    --ground:      #EDF0F1;
+    --surface:     #FFFFFF;
+    --surface-alt: #E3E8E9;
+    --ink:         #0E2429;
+    --ink-soft:    #4C6369;
+    --ink-faint:   #7C9297;
+    --accent:      #0B6E77;
+    --accent-wash: #DCEAEB;
+    --sand:        #966E28;
+    --sand-wash:   #EFE7D6;
+    --line:        #D2DADC;
+    --line-strong: #B6C2C5;
+
+    --font-display: "Noto Naskh Arabic", "Amiri", "Scheherazade New", "Geeza Pro", "Times New Roman", serif;
+    --font-body: "IBM Plex Sans Arabic", "Noto Sans Arabic", "SF Arabic", "Dubai", "Segoe UI", Tahoma, sans-serif;
+
+    --step-0: 1rem;
+    --step-1: 1.125rem;
+    --step-2: 1.375rem;
+    --step-3: 1.75rem;
+    --step-4: 2.375rem;
+    --step-5: clamp(2.5rem, 5.5vw, 3.75rem);
+
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground:      #0A171B;
+      --surface:     #102429;
+      --surface-alt: #163036;
+      --ink:         #E2EAEB;
+      --ink-soft:    #9AAFB3;
+      --ink-faint:   #6E868B;
+      --accent:      #58C2C8;
+      --accent-wash: #12333A;
+      --sand:        #D3A860;
+      --sand-wash:   #2B2519;
+      --line:        #1E383F;
+      --line-strong: #2C4C54;
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground:      #0A171B;
+    --surface:     #102429;
+    --surface-alt: #163036;
+    --ink:         #E2EAEB;
+    --ink-soft:    #9AAFB3;
+    --ink-faint:   #6E868B;
+    --accent:      #58C2C8;
+    --accent-wash: #12333A;
+    --sand:        #D3A860;
+    --sand-wash:   #2B2519;
+    --line:        #1E383F;
+    --line-strong: #2C4C54;
+    color-scheme: dark;
+  }
+
+  html { direction: rtl; }
+
+  body {
+    direction: rtl;
+    text-align: right;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: var(--step-0);
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .shell {
+    max-width: 78rem;
+    margin: 0 auto;
+    padding: 0 1.5rem 6rem;
+  }
+
+  /* ── Masthead ───────────────────────────────── */
+  .masthead {
+    padding: 4.5rem 0 2.5rem;
+    border-bottom: 2px solid var(--ink);
+  }
+  .kicker {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--sand);
+    margin-bottom: 1.25rem;
+  }
+  .masthead__title {
+    font-family: var(--font-display);
+    font-size: var(--step-5);
+    font-weight: 700;
+    line-height: 1.25;
+    text-wrap: balance;
+    margin-bottom: 1rem;
+    max-width: 22ch;
+  }
+  .masthead__lede {
+    font-size: var(--step-1);
+    color: var(--ink-soft);
+    max-width: 58ch;
+    line-height: 1.8;
+  }
+  .meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2.5rem;
+    margin-top: 2.25rem;
+    font-size: 0.8125rem;
+    color: var(--ink-faint);
+  }
+  .meta-strip__item { display: flex; gap: 0.5rem; }
+  .meta-strip__label { color: var(--ink-faint); }
+  .meta-strip__value { color: var(--ink); font-weight: 600; }
+
+  /* ── Frame: content + index ─────────────────── */
+  .frame {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+    padding-top: 3rem;
+  }
+  @media (min-width: 62rem) {
+    .frame { grid-template-columns: minmax(0, 1fr) 14rem; gap: 4rem; }
+  }
+
+  .index { display: none; }
+  @media (min-width: 62rem) {
+    .index {
+      display: block;
+      position: sticky;
+      top: 2rem;
+      align-self: start;
+      border-inline-start: 1px solid var(--line);
+      padding-inline-start: 1.5rem;
+      font-size: 0.875rem;
+    }
+  }
+  .index__head {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--ink-faint);
+    margin-bottom: 1rem;
+  }
+  .index__list { display: flex; flex-direction: column; gap: 0.6rem; }
+  .index__link {
+    color: var(--ink-soft);
+    text-decoration: none;
+    line-height: 1.5;
+    border-inline-start: 2px solid transparent;
+    padding-inline-start: 0.75rem;
+    margin-inline-start: -1.625rem;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .index__link:hover,
+  .index__link:focus-visible { color: var(--accent); border-inline-start-color: var(--accent); }
+
+  .flow { display: flex; flex-direction: column; gap: 4.5rem; min-width: 0; }
+
+  /* ── Sections ───────────────────────────────── */
+  .section { scroll-margin-top: 2rem; }
+  .section__head {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.75rem;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .section__title {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .section__note {
+    font-size: 0.8125rem;
+    color: var(--ink-faint);
+    margin-inline-start: auto;
+    white-space: nowrap;
+  }
+  .prose { max-width: 66ch; }
+  .prose p { margin-bottom: 1rem; }
+  .prose p:last-child { margin-bottom: 0; }
+  .prose strong { font-weight: 700; color: var(--ink); }
+
+  /* ── Core message ───────────────────────────── */
+  .core {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent);
+    padding: 2.5rem 2rem;
+  }
+  .core__label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 1.25rem;
+  }
+  .core__line {
+    font-family: var(--font-display);
+    font-size: var(--step-4);
+    font-weight: 700;
+    line-height: 1.55;
+    text-wrap: balance;
+    margin-bottom: 1.5rem;
+  }
+  .core__gloss {
+    color: var(--ink-soft);
+    max-width: 62ch;
+    border-top: 1px solid var(--line);
+    padding-top: 1.25rem;
+  }
+
+  /* ── Audience ───────────────────────────────── */
+  .audience {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .audience__cell { background: var(--surface); padding: 1.25rem 1.25rem 1.5rem; }
+  .audience__who { font-weight: 700; margin-bottom: 0.35rem; }
+  .audience__want { font-size: 0.9375rem; color: var(--ink-soft); line-height: 1.7; }
+
+  /* ── Pillars ────────────────────────────────── */
+  .pillars { display: flex; flex-direction: column; gap: 1.25rem; }
+  .pillar {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 1.75rem 1.5rem;
+  }
+  .pillar__tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--sand);
+    background: var(--sand-wash);
+    padding: 0.2rem 0.6rem;
+    margin-bottom: 1rem;
+  }
+  .pillar__line {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 700;
+    line-height: 1.65;
+    text-wrap: balance;
+    margin-bottom: 1.25rem;
+    border-inline-start: 3px solid var(--accent);
+    padding-inline-start: 1rem;
+  }
+  .pillar__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+  @media (min-width: 46rem) {
+    .pillar__grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2rem; }
+  }
+  .field__label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--ink-faint);
+    margin-bottom: 0.4rem;
+  }
+  .field__body { font-size: 0.9375rem; color: var(--ink-soft); line-height: 1.75; }
+  .field__body ul { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+  .field__body li { padding-inline-start: 0.9rem; position: relative; }
+  .field__body li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.75em;
+    width: 4px;
+    height: 4px;
+    background: var(--sand);
+  }
+
+  /* ── Sectors ────────────────────────────────── */
+  .sectors {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .sector { background: var(--surface); padding: 1.25rem; }
+  .sector__name { font-weight: 700; margin-bottom: 0.35rem; }
+  .sector__hook { font-size: 0.875rem; color: var(--ink-soft); line-height: 1.7; }
+
+  /* ── Numbered sequence (real sequence only) ─── */
+  .steps { display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--line-strong); }
+  .step {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .step__num {
+    font-size: var(--step-2);
+    font-weight: 700;
+    color: var(--sand);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.3;
+  }
+  .step__title { font-weight: 700; margin-bottom: 0.3rem; }
+  .step__body { font-size: 0.9375rem; color: var(--ink-soft); line-height: 1.75; }
+
+  /* ── Voice: do / don't ──────────────────────── */
+  .voice {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  @media (min-width: 46rem) { .voice { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .voice__col { background: var(--surface); border: 1px solid var(--line); padding: 1.5rem; }
+  .voice__col--do { border-top: 3px solid var(--accent); }
+  .voice__col--dont { border-top: 3px solid var(--sand); }
+  .voice__head { font-weight: 700; margin-bottom: 1rem; font-size: 0.9375rem; }
+  .voice__col--do .voice__head { color: var(--accent); }
+  .voice__col--dont .voice__head { color: var(--sand); }
+  .voice__list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.9375rem; color: var(--ink-soft); line-height: 1.7; }
+  .voice__list li { padding-inline-start: 1rem; position: relative; }
+  .voice__list li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.72em;
+    width: 5px;
+    height: 5px;
+  }
+  .voice__col--do li::before { background: var(--accent); }
+  .voice__col--dont li::before { background: var(--sand); }
+
+  /* ── Soundbites ─────────────────────────────── */
+  .bites { display: flex; flex-direction: column; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .bite {
+    background: var(--surface);
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem;
+  }
+  .bite__text {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    line-height: 1.75;
+    flex: 1;
+    min-width: 0;
+  }
+  .bite__copy {
+    flex-shrink: 0;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    padding: 0.3rem 0.7rem;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .bite__copy:hover,
+  .bite__copy:focus-visible { color: var(--accent); border-color: var(--accent); }
+  .bite__copy[data-copied="true"] { color: var(--accent); border-color: var(--accent); }
+
+  /* ── Proof numbers ──────────────────────────── */
+  .proof {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-bottom: 1.5rem;
+  }
+  .proof__cell { background: var(--surface); padding: 1.25rem; }
+  .proof__num {
+    font-size: var(--step-3);
+    font-weight: 700;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.3;
+    margin-bottom: 0.2rem;
+  }
+  .proof__what { font-size: 0.875rem; color: var(--ink-soft); line-height: 1.65; }
+  .proof__src { font-size: 0.75rem; color: var(--ink-faint); margin-top: 0.5rem; }
+
+  .callout {
+    background: var(--sand-wash);
+    border-inline-start: 3px solid var(--sand);
+    padding: 1.25rem 1.25rem;
+    font-size: 0.9375rem;
+    line-height: 1.75;
+  }
+  .callout__head { font-weight: 700; margin-bottom: 0.4rem; color: var(--ink); }
+  .callout__body { color: var(--ink-soft); }
+  .callout__body ul { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; margin-top: 0.6rem; }
+  .callout__body li { padding-inline-start: 0.9rem; position: relative; }
+  .callout__body li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.75em;
+    width: 4px;
+    height: 4px;
+    background: var(--sand);
+  }
+
+  /* ── Pitfalls ───────────────────────────────── */
+  .pitfalls { display: flex; flex-direction: column; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .pitfall {
+    background: var(--surface);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 1.25rem;
+  }
+  @media (min-width: 46rem) {
+    .pitfall { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; }
+  }
+  .pitfall__bad { color: var(--ink-soft); font-size: 0.9375rem; line-height: 1.7; }
+  .pitfall__good { color: var(--ink); font-size: 0.9375rem; line-height: 1.7; }
+  .pitfall__tag { font-size: 0.75rem; font-weight: 700; color: var(--ink-faint); display: block; margin-bottom: 0.25rem; }
+
+  /* ── Footer ─────────────────────────────────── */
+  .colophon {
+    margin-top: 5rem;
+    padding-top: 2rem;
+    border-top: 2px solid var(--ink);
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+    line-height: 1.8;
+  }
+  .colophon__head { font-weight: 700; color: var(--ink); margin-bottom: 0.75rem; }
+  .colophon__list { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1.75rem; }
+  .colophon a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
+  .colophon a:hover, .colophon a:focus-visible { border-bottom-color: var(--accent); }
+
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+
+<div class="shell">
+
+  <header class="masthead">
+    <div class="kicker">وثيقة رسائل — إعداد داخلي للاستخدام في العروض والبيتشات</div>
+    <h1 class="masthead__title">رسائل الأردن في دافوس</h1>
+    <p class="masthead__lede">
+      المحاور الاقتصادية والتنموية اللي بيتبنّاها الخطاب الأردني في المنتدى الاقتصادي العالمي: شو بنقول،
+      ليش بنقوله، وكيف بنقوله. الملفات السياسية مستثناة من هالوثيقة بشكل كامل.
+    </p>
+    <div class="meta-strip">
+      <span class="meta-strip__item"><span class="meta-strip__label">النطاق</span><span class="meta-strip__value">اقتصادي / تنموي / استثماري</span></span>
+      <span class="meta-strip__item"><span class="meta-strip__label">الجمهور</span><span class="meta-strip__value">مستثمرون، مؤسسات تمويل، شركات، إعلام</span></span>
+      <span class="meta-strip__item"><span class="meta-strip__label">اللغة</span><span class="meta-strip__value">شرح بالعامية، عبارات جاهزة بالفصحى</span></span>
+    </div>
+  </header>
+
+  <div class="frame">
+
+    <main class="flow">
+
+      <!-- كيف تستخدمها -->
+      <section class="section" id="how">
+        <div class="section__head">
+          <h2 class="section__title">كيف تستخدم هالوثيقة</h2>
+        </div>
+        <div class="prose">
+          <p>
+            هاي مش خطاب جاهز — هاي <strong>بنك رسائل</strong>. كل محور فيه ثلاث طبقات: <strong>الرسالة</strong> (الجملة
+            اللي بتنحط بالسلايد أو بتنقال عالمنصة)، <strong>شو وراها</strong> (المنطق اللي بيخليها مقنعة)،
+            و<strong>الإثبات</strong> (الرقم أو الحقيقة اللي بتسندها).
+          </p>
+          <p>
+            الشرح مكتوب بالعامية عشان يمشي بسرعة. أما <strong>العبارات الجاهزة</strong> فمكتوبة بالفصحى، لأنها
+            بتنقل زي ما هي للديك أو للبيان الصحفي.
+          </p>
+          <p>
+            وقاعدة وحدة قبل أي استخدام: <strong>كل رقم لازم يتحدّث</strong>. في قسم مخصص بآخر الوثيقة بيفصل بين
+            الأرقام الموثقة والأرقام اللي بدها تحديث قبل ما تنقال على منصة.
+          </p>
+        </div>
+      </section>
+
+      <!-- الرسالة الأم -->
+      <section class="section" id="core">
+        <div class="section__head">
+          <h2 class="section__title">الرسالة الأم</h2>
+          <span class="section__note">كل إشي تاني مبني عليها</span>
+        </div>
+        <div class="core">
+          <div class="core__label">الجملة المركزية</div>
+          <p class="core__line">
+            الأردن لا يطلب دعمًا، بل يعرض شراكة: بلد مستقر، بموارد بشرية جاهزة، وموقع يجعل الاستثمار فيه
+            استثمارًا في استقرار المنطقة كلها.
+          </p>
+          <p class="core__gloss">
+            هاي الجملة بتشتغل لأنها بتقلب المعادلة: بدل ما نطلب، بنعرض. وبتربط مصلحة المستثمر بمصلحة الأردن
+            بدون ما تحتاج تستجدي. كل محور بالوثيقة هو فرع من هالجملة.
+          </p>
+        </div>
+      </section>
+
+      <!-- الجمهور -->
+      <section class="section" id="audience">
+        <div class="section__head">
+          <h2 class="section__title">مين قاعد بالقاعة</h2>
+          <span class="section__note">وشو بدّه يسمع</span>
+        </div>
+        <div class="audience">
+          <div class="audience__cell">
+            <div class="audience__who">صناديق وشركات استثمار</div>
+            <p class="audience__want">بدهم يسمعوا: مخاطر محسوبة، عائد، تشريعات واضحة، وقصص خروج ناجحة من السوق.</p>
+          </div>
+          <div class="audience__cell">
+            <div class="audience__who">مؤسسات التمويل التنموي والبنوك الدولية</div>
+            <p class="audience__want">بدهم يسمعوا: أثر تنموي قابل للقياس، جاهزية مشاريع، وقدرة على التنفيذ مش بس نوايا.</p>
+          </div>
+          <div class="audience__cell">
+            <div class="audience__who">شركات التكنولوجيا العالمية</div>
+            <p class="audience__want">بدهم يسمعوا: كوادر، كلفة تشغيل، لغة إنجليزية، وبنية رقمية وتنظيمية تسمح بالتوسع.</p>
+          </div>
+          <div class="audience__cell">
+            <div class="audience__who">الإعلام الاقتصادي</div>
+            <p class="audience__want">بدهم يسمعوا: جملة قابلة للاقتباس + رقم يسندها. بدون هالتركيبة ما في تغطية.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- المحاور -->
+      <section class="section" id="pillars">
+        <div class="section__head">
+          <h2 class="section__title">محاور الرسائل</h2>
+          <span class="section__note">ثمانية محاور — مش مرتّبة بالأهمية</span>
+        </div>
+
+        <div class="pillars">
+
+          <article class="pillar">
+            <span class="pillar__tag">الاستقرار</span>
+            <p class="pillar__line">الاستقرار في هذه المنطقة ليس صفة، بل ميزة تنافسية قابلة للتسعير.</p>
+            <div class="pillar__grid">
+              <div>
+                <div class="field__label">شو وراها</div>
+                <p class="field__body">
+                  المستثمر بيحسب المخاطر قبل العائد. الأردن ما بيقدر ينافس على حجم السوق ولا على الموارد،
+                  بس بيقدر ينافس على <strong>القابلية للتنبؤ</strong>: عقود بتُحترم، مؤسسات بتشتغل، وأمن تشغيلي.
+                  فالاستقرار هون مش شعار وطني، هو <strong>بند في نموذج التسعير</strong>.
+                </p>
+              </div>
+              <div>
+                <div class="field__label">كيف تقولها</div>
+                <div class="field__body">
+                  <ul>
+                    <li>اربطها بكلفة رأس المال والتأمين، مش بالفخر الوطني.</li>
+                    <li>استخدم شركات فعلاً نقلت مكاتبها الإقليمية لعمّان كدليل.</li>
+                    <li>تجنّب المقارنة المباشرة بدول الجوار — بتوجع أكتر مما بتنفع.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pillar">
+            <span class="pillar__tag">من المساعدة إلى الشراكة</span>
+            <p class="pillar__line">تجارة وفرص واستثمار، لا مِنَح. الأردن يريد أسواقًا يصل إليها، لا شيكات تصله.</p>
+            <div class="pillar__grid">
+              <div>
+                <div class="field__label">شو وراها</div>
+                <p class="field__body">
+                  هاد أهم تحوّل بالخطاب الأردني: من <strong>Aid</strong> لـ<strong>Trade &amp; Investment</strong>.
+                  المنطق: المساعدة بتسدّ فجوة سنة، والشراكة بتبني قطاع لعشر سنين. وكمان بتغيّر موقع الأردن بالغرفة —
+                  من طرف بيطلب، لطرف بيتفاوض.
+                </p>
+              </div>
+              <div>
+                <div class="field__label">كيف تقولها</div>
+                <div class="field__body">
+                  <ul>
+                    <li>حكي بلغة اتفاقيات وصول للأسواق وقواعد منشأ وسلاسل توريد.</li>
+                    <li>اطرح مشاريع محددة وجاهزة، مش «فرص واعدة».</li>
+                    <li>ما تنكر الحاجة للدعم — بس ما تخليه هو العنوان.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pillar">
+            <span class="pillar__tag">رأس المال البشري</span>
+            <p class="pillar__line">ثروة الأردن الوحيدة هي عقول شبابه — وهي الثروة الوحيدة التي تتضاعف بالاستخدام.</p>
+            <div class="pillar__grid">
+              <div>
+                <div class="field__label">شو وراها</div>
+                <p class="field__body">
+                  ما في نفط ولا غاز، فالمورد الحقيقي هو الكادر: مهندسين، أطباء، محاسبين، مبرمجين، وإنجليزية شغل.
+                  الأردن تاريخيًا صدّر كفاءات للخليج والعالم — والرسالة الجديدة: <strong>بدل ما تاخدوا الكادر
+                  لعندكم، جيبوا الشغل لعندنا</strong>.
+                </p>
+              </div>
+              <div>
+                <div class="field__label">كيف تقولها</div>
+                <div class="field__body">
+                  <ul>
+                    <li>ركّز على نسبة الإناث في خريجي الهندسة وتقنية المعلومات — رقم بيفاجئ الجمهور الغربي.</li>
+                    <li>احكي عن مراكز الخدمات المشتركة (GBS) كنموذج تشغيل حقيقي، مش كطموح.</li>
+                    <li>لا تبيع «شباب متحمّس» — بيع كادر مدرّب وجاهز يبلّش الاثنين الجاي.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pillar">
+            <span class="pillar__tag">الاقتصاد الرقمي</span>
+            <p class="pillar__line">الأردن سوق صغير، لكنه بيئة اختبار مثالية: كبيرة بما يكفي لتكون حقيقية، وصغيرة بما يكفي لتكون سريعة.</p>
+            <div class="pillar__grid">
+              <div>
+                <div class="field__label">شو وراها</div>
+                <p class="field__body">
+                  صِغَر السوق نقطة ضعف — إلا إذا قلبناها. الأردن بينفع كـ<strong>منصة انطلاق إقليمية</strong>:
+                  تطلق المنتج، تجرّبه، تعدّل، وبعدين توسّع على السوق العربي الأكبر. وهاد الإطار بيشتغل خصوصًا مع
+                  شركات الذكاء الاصطناعي والفنتك.
+                </p>
+              </div>
+              <div>
+                <div class="field__label">كيف تقولها</div>
+                <div class="field__body">
+                  <ul>
+                    <li>سمّيها launchpad أو testbed — مش «سوق صغير بس واعد».</li>
+                    <li>اذكر شركات أردنية وصلت للعالمية كإثبات على أن النموذج بيشتغل.</li>
+                    <li>احكي عن التنظيم كأداة تسويق: سرعة الترخيص والصناديق الرقابية التجريبية.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pillar">
+            <span class="pillar__tag">المياه والطاقة</span>
+            <p class="pillar__line">ندرة المياه في الأردن ليست مشكلة تُموَّل، بل سوق يُبنى.</p>
+            <div class="pillar__grid">
+              <div>
+                <div class="field__label">شو وراها</div>
+                <p class="field__body">
+                  الأردن من أفقر دول العالم مائيًا — وهاي حقيقة بتنقال بطريقتين: إما كشكوى، وإما
+                  <strong>كفرصة</strong>. الطريقة الثانية بتحوّل التحلية والنقل والطاقة المتجددة وكفاءة الاستهلاك
+                  لمشاريع بنية تحتية قابلة للتمويل والاستثمار، مش لبند إغاثي.
+                </p>
+              </div>
+              <div>
+                <div class="field__label">كيف تقولها</div>
+                <div class="field__body">
+                  <ul>
+                    <li>اربط الماء بالطاقة دايمًا — التحلية مشروع طاقة قبل ما تكون مشروع ماء.</li>
+                    <li>قدّم الأردن كمختبر عالمي لتقنيات الشح المائي، لأنه بيعيشه فعلاً.</li>
+                    <li>استخدم مشاريع محددة بأسمائها، مش «قطاع المياه».</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pillar">
+            <span class="pillar__tag">الموقع واللوجستيات</span>
+            <p class="pillar__line">الأردن بوابة: ما يُبنى في المنطقة يمرّ عبره، وما يُعاد إعماره يُدار منه.</p>
+            <div class="pillar__grid">
+              <div>
+                <div class="field__label">شو وراها</div>
+                <p class="field__body">
+                  الجغرافيا هون أصل مالي: ميناء العقبة، الحدود مع أسواق كبيرة، ومنطقة آمنة تتمركز فيها فرق
+                  الشركات والمنظمات اللي بتشتغل على المنطقة. الرسالة: <strong>الأردن المقر، مش بالضرورة السوق</strong>.
+                </p>
+              </div>
+              <div>
+                <div class="field__label">كيف تقولها</div>
+                <div class="field__body">
+                  <ul>
+                    <li>ركّز على «مقر إقليمي» و«مركز عمليات» — أوضح من كلمة «بوابة» لوحدها.</li>
+                    <li>اذكر البنية الجاهزة: مطار، ميناء، مناطق تنموية، اتصالات.</li>
+                    <li>خليها لوجستية واقتصادية بحتة، وتجنّب تسييس ملف إعادة الإعمار.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pillar">
+            <span class="pillar__tag">استضافة اللاجئين</span>
+            <p class="pillar__line">استضافة اللاجئين خدمة يقدّمها الأردن للعالم — وتقاسم كلفتها ليس تبرعًا، بل تسوية عادلة.</p>
+            <div class="pillar__grid">
+              <div>
+                <div class="field__label">شو وراها</div>
+                <p class="field__body">
+                  الإطار المستخدم عالميًا هو <strong>«منفعة عامة عالمية» (global public good)</strong>: الأردن بيتحمّل
+                  كلفة على المدارس والمستشفيات والمياه والبنية التحتية، والعالم بيستفيد من النتيجة. فالمطلوب
+                  <strong>تقاسم أعباء</strong> مبني على حساب، مش على شفقة.
+                </p>
+              </div>
+              <div>
+                <div class="field__label">كيف تقولها</div>
+                <div class="field__body">
+                  <ul>
+                    <li>حوّلها لأرقام: كلفة على الخدمات العامة، ضغط على شبكات المياه والصرف.</li>
+                    <li>اذكر ما قدّمه الأردن فعليًا — مثل تطعيم اللاجئين مجانًا خلال الجائحة.</li>
+                    <li>اطلب أدوات تمويل، لا تعاطفًا: تمويل ميسّر، وصول للأسواق، تشغيل.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pillar">
+            <span class="pillar__tag">الإصلاح والتحديث</span>
+            <p class="pillar__line">الأردن لا يَعِد بالإصلاح، بل يعرض سجلّه فيه.</p>
+            <div class="pillar__grid">
+              <div>
+                <div class="field__label">شو وراها</div>
+                <p class="field__body">
+                  الجمهور بدافوس سمع وعود إصلاح من خمسين دولة. اللي بيفرق هو <strong>الدليل</strong>: تشريع
+                  انتغيّر، إجراء انقصر، شركات دخلت الاقتصاد الرسمي، تصنيف تحسّن. الرسالة: إحنا بنقيس نفسنا
+                  بمؤشرات خارجية، مش بتصريحاتنا.
+                </p>
+              </div>
+              <div>
+                <div class="field__label">كيف تقولها</div>
+                <div class="field__body">
+                  <ul>
+                    <li>ابدأ بالإنجاز الموثّق، وبعدين احكي عن الخطة.</li>
+                    <li>اعترف بالفجوة الباقية — الاعتراف بيرفع المصداقية عند هالجمهور تحديدًا.</li>
+                    <li>لا تعيد سرد الرؤية كاملة؛ خُذ منها إثباتًا واحدًا قويًا.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- القطاعات -->
+      <section class="section" id="sectors">
+        <div class="section__head">
+          <h2 class="section__title">قطاعات الفرص</h2>
+          <span class="section__note">الزاوية اللي بتُطرح فيها</span>
+        </div>
+        <div class="sectors">
+          <div class="sector">
+            <div class="sector__name">الدواء والصحة</div>
+            <p class="sector__hook">صناعة دوائية مصدِّرة، وسياحة علاجية إقليمية بكوادر طبية معروفة.</p>
+          </div>
+          <div class="sector">
+            <div class="sector__name">تقنية المعلومات والخدمات</div>
+            <p class="sector__hook">مراكز خدمات مشتركة، تطوير برمجيات، ودعم فني بلغتين.</p>
+          </div>
+          <div class="sector">
+            <div class="sector__name">الطاقة المتجددة</div>
+            <p class="sector__hook">إشعاع شمسي عالٍ وأراضٍ متاحة، مع حاجة لتخزين وربط شبكي.</p>
+          </div>
+          <div class="sector">
+            <div class="sector__name">السياحة والتراث</div>
+            <p class="sector__hook">البتراء ووادي رم والبحر الميت — أصول عالمية بطاقة استيعابية غير مستغلّة.</p>
+          </div>
+          <div class="sector">
+            <div class="sector__name">الصناعات الإبداعية</div>
+            <p class="sector__hook">مواقع تصوير عالمية وحوافز إنتاج، وسوق محتوى عربي متنامٍ.</p>
+          </div>
+          <div class="sector">
+            <div class="sector__name">الزراعة والأمن الغذائي</div>
+            <p class="sector__hook">زراعة شحيحة المياه وتقنيات ريّ — قطاع بيبيع الحل مش بس المنتج.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- بنية الكلمة -->
+      <section class="section" id="structure">
+        <div class="section__head">
+          <h2 class="section__title">بنية الكلمة</h2>
+          <span class="section__note">تسلسل مقصود — الترتيب بيفرق</span>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step__num">1</div>
+            <div>
+              <div class="step__title">اقرأ المشهد</div>
+              <p class="step__body">ابدأ بقراءة اقتصادية للمنطقة، مش بالأردن. هيك بتثبت إنك بتفهم الصورة الكبيرة قبل ما تحكي عن حالك.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step__num">2</div>
+            <div>
+              <div class="step__title">اعرض ما فعلناه</div>
+              <p class="step__body">شو عمل الأردن فعليًا — بالأرقام. هاي الطبقة اللي بتشتري لك حق الطلب لاحقًا.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step__num">3</div>
+            <div>
+              <div class="step__title">حدّد الطلب</div>
+              <p class="step__body">طلب واحد واضح ومحدد. «ندعو للشراكة» ما بتنفع؛ «نحتاج تمويلًا ميسّرًا لمشروع بعينه» بتنفع.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step__num">4</div>
+            <div>
+              <div class="step__title">افتح الباب</div>
+              <p class="step__body">اختم بدعوة عملية: مشاريع جاهزة، جهة اتصال، وموعد. الختام العاطفي بينسى؛ الختام العملي بينحجز.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- الصوت -->
+      <section class="section" id="voice">
+        <div class="section__head">
+          <h2 class="section__title">الصوت والنبرة</h2>
+          <span class="section__note">النبرة جزء من الرسالة</span>
+        </div>
+        <div class="voice">
+          <div class="voice__col voice__col--do">
+            <div class="voice__head">افعل</div>
+            <ul class="voice__list">
+              <li>جُمل قصيرة ومباشرة. الجملة الطويلة بتضيع بالترجمة الفورية.</li>
+              <li>رقم واحد قوي أفضل من خمس أرقام متوسطة.</li>
+              <li>نبرة نِدّ: بنعرض، بنقترح، بنتفاوض.</li>
+              <li>قصة بشرية وحدة محددة — بتعلق بالذاكرة أكتر من أي شريحة.</li>
+              <li>اعترف بالتحدي بصراحة، وبعدها احكي شو عم تعمل فيه.</li>
+            </ul>
+          </div>
+          <div class="voice__col voice__col--dont">
+            <div class="voice__head">تجنّب</div>
+            <ul class="voice__list">
+              <li>نبرة الاستجداء أو التذكير المتكرر بالجميل.</li>
+              <li>المبالغة في الأرقام — بينكشف خلال دقائق بهالقاعة.</li>
+              <li>الشعارات العامة: «بلد الفرص»، «قلب المنطقة»، «واعد».</li>
+              <li>سرد الرؤى والاستراتيجيات كاملة؛ خُذ منها دليلًا واحدًا.</li>
+              <li>المقارنة السلبية بدول الجوار — بتخسر أكتر مما بتربح.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- عبارات جاهزة -->
+      <section class="section" id="lines">
+        <div class="section__head">
+          <h2 class="section__title">عبارات جاهزة</h2>
+          <span class="section__note">قابلة للنقل مباشرة</span>
+        </div>
+        <div class="bites">
+          <div class="bite">
+            <p class="bite__text">«نحن لا نطلب أن يُستثنى الأردن، بل أن يُحسب.»</p>
+            <button class="bite__copy" type="button">نسخ</button>
+          </div>
+          <div class="bite">
+            <p class="bite__text">«ليس لدينا نفط. لدينا شيء أصعب استخراجًا وأطول عمرًا: عقول مدرَّبة.»</p>
+            <button class="bite__copy" type="button">نسخ</button>
+          </div>
+          <div class="bite">
+            <p class="bite__text">«الاستقرار لا يُشترى بعد فقدانه، لكنه يُموَّل قبل ذلك بكلفة أقل بكثير.»</p>
+            <button class="bite__copy" type="button">نسخ</button>
+          </div>
+          <div class="bite">
+            <p class="bite__text">«سوقنا صغير، وهذه ميزتنا: ما تجرّبه في الأردن خلال شهر، تحتاج له سنة في مكان آخر.»</p>
+            <button class="bite__copy" type="button">نسخ</button>
+          </div>
+          <div class="bite">
+            <p class="bite__text">«الماء عندنا ليس ملفًا بيئيًا، بل ملفّ بنية تحتية — وكل ملف بنية تحتية هو فرصة استثمار.»</p>
+            <button class="bite__copy" type="button">نسخ</button>
+          </div>
+          <div class="bite">
+            <p class="bite__text">«حين نستضيف لاجئًا، نتحمّل نحن الكلفة ويجني العالم النتيجة. كل ما نطلبه هو حساب عادل.»</p>
+            <button class="bite__copy" type="button">نسخ</button>
+          </div>
+          <div class="bite">
+            <p class="bite__text">«لا نَعِدكم بالإصلاح؛ نعرض عليكم ما أنجزناه منه، ونقبل أن تقيسونا عليه.»</p>
+            <button class="bite__copy" type="button">نسخ</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- الأرقام -->
+      <section class="section" id="proof">
+        <div class="section__head">
+          <h2 class="section__title">الأرقام</h2>
+          <span class="section__note">موثّق مقابل ما يحتاج تحديثًا</span>
+        </div>
+        <div class="proof">
+          <div class="proof__cell">
+            <div class="proof__num">~13,000</div>
+            <p class="proof__what">منشأة صغيرة ومتوسطة انتقلت من الاقتصاد غير الرسمي إلى الرسمي ضمن استجابة الأردن للجائحة.</p>
+            <p class="proof__src">ورد في كلمة جلالة الملك — أجندة دافوس 2021</p>
+          </div>
+          <div class="proof__cell">
+            <div class="proof__num">2020</div>
+            <p class="proof__what">الأردن ضمن أبرز الدول المُصلِحة عالميًا في تقرير سهولة ممارسة الأعمال لذلك العام.</p>
+            <p class="proof__src">ورد في كلمة جلالة الملك — أجندة دافوس 2021</p>
+          </div>
+          <div class="proof__cell">
+            <div class="proof__num">الثاني عالميًا</div>
+            <p class="proof__what">في استضافة اللاجئين نسبةً إلى عدد السكان.</p>
+            <p class="proof__src">الخطاب الرسمي الأردني ومصادر أممية</p>
+          </div>
+          <div class="proof__cell">
+            <div class="proof__num">من الأوائل</div>
+            <p class="proof__what">من أوائل دول العالم التي طعّمت اللاجئين ضد كوفيد-19 مجانًا وعلى قدم المساواة مع المواطنين.</p>
+            <p class="proof__src">أجندة دافوس 2021</p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <div class="callout__head">أرقام لا تُستخدم قبل التحديث</div>
+          <div class="callout__body">
+            هاي أرقام بتتغيّر كل سنة، واستخدام رقم قديم قدام هالجمهور بيكلّف مصداقية. حدّثها من مصدر رسمي
+            قبل أي عرض:
+            <ul>
+              <li>نسبة البطالة، وبطالة الشباب، ومشاركة الإناث في سوق العمل.</li>
+              <li>عدد اللاجئين المستضافين والكلفة السنوية المقدَّرة على الموازنة.</li>
+              <li>حصة الفرد من المياه سنويًا وترتيب الأردن عالميًا في الشح المائي.</li>
+              <li>كلفة مشروع الناقل الوطني وحالته التمويلية الحالية.</li>
+              <li>حجم صادرات قطاعي الدواء وتقنية المعلومات ونسبتها من الناتج.</li>
+              <li>نسبة الطاقة المتجددة من مزيج الكهرباء.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- أخطاء -->
+      <section class="section" id="pitfalls">
+        <div class="section__head">
+          <h2 class="section__title">أخطاء متكرّرة</h2>
+          <span class="section__note">وكيف تُصاغ بدلها</span>
+        </div>
+        <div class="pitfalls">
+          <div class="pitfall">
+            <div class="pitfall__bad"><span class="pitfall__tag">بدل ما تقول</span>«الأردن بلد الفرص الواعدة في قلب المنطقة.»</div>
+            <div class="pitfall__good"><span class="pitfall__tag">قول</span>«ثلاث شركات عالمية نقلت مركز عملياتها الإقليمي إلى عمّان خلال العامين الماضيين — وهذه أسبابها.»</div>
+          </div>
+          <div class="pitfall">
+            <div class="pitfall__bad"><span class="pitfall__tag">بدل ما تقول</span>«نحن نتحمّل عبئًا هائلًا ونحتاج دعم المجتمع الدولي.»</div>
+            <div class="pitfall__good"><span class="pitfall__tag">قول</span>«نحن ننفق سنويًا على خدمات لا تخصّ سكاننا وحدهم. المطلوب أداة تمويل، لا نداء.»</div>
+          </div>
+          <div class="pitfall">
+            <div class="pitfall__bad"><span class="pitfall__tag">بدل ما تقول</span>«لدينا شباب متعلّم ومتحمّس.»</div>
+            <div class="pitfall__good"><span class="pitfall__tag">قول</span>«لدينا كادر جاهز للعمل من الأسبوع الأول، بلغتين، وبكلفة تشغيل تعرفونها جيدًا.»</div>
+          </div>
+          <div class="pitfall">
+            <div class="pitfall__bad"><span class="pitfall__tag">بدل ما تقول</span>«سوقنا صغير لكنه بوابة لسوق أكبر.»</div>
+            <div class="pitfall__good"><span class="pitfall__tag">قول</span>«ابدأوا عندنا لأن دورة التجربة أقصر — ثم وسّعوا. الأردن منصة إطلاق، لا سوق نهائي.»</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- خارج النطاق -->
+      <section class="section" id="scope">
+        <div class="section__head">
+          <h2 class="section__title">خارج نطاق هذه الوثيقة</h2>
+        </div>
+        <div class="prose">
+          <p>
+            الملفات السياسية — القضية الفلسطينية، القدس، الأمن الإقليمي، وملفات السيادة — مستثناة عمدًا من
+            هالوثيقة بناءً على نطاق العمل. هاي ملفات إلها خطاب رسمي محدد ومرجعية سيادية، وما بتنبنى
+            من بنك رسائل تسويقي.
+          </p>
+          <p>
+            <strong>ملاحظة عملية:</strong> بالواقع، الرسائل الاقتصادية بدافوس بتنقال دايمًا وجنبها سياق سياسي.
+            فلو الوثيقة رح تُستخدم بحضور فعلي، لازم تنسّق مع الجهة المسؤولة عن الملف السياسي عشان ما يصير
+            تعارض بالنبرة.
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <nav class="index" aria-label="فهرس الوثيقة">
+      <div class="index__head">محتويات</div>
+      <div class="index__list">
+        <a class="index__link" href="#how">كيف تستخدم هالوثيقة</a>
+        <a class="index__link" href="#core">الرسالة الأم</a>
+        <a class="index__link" href="#audience">مين قاعد بالقاعة</a>
+        <a class="index__link" href="#pillars">محاور الرسائل</a>
+        <a class="index__link" href="#sectors">قطاعات الفرص</a>
+        <a class="index__link" href="#structure">بنية الكلمة</a>
+        <a class="index__link" href="#voice">الصوت والنبرة</a>
+        <a class="index__link" href="#lines">عبارات جاهزة</a>
+        <a class="index__link" href="#proof">الأرقام</a>
+        <a class="index__link" href="#pitfalls">أخطاء متكرّرة</a>
+        <a class="index__link" href="#scope">خارج النطاق</a>
+      </div>
+    </nav>
+
+  </div>
+
+  <footer class="colophon">
+    <div class="colophon__head">المصادر المعتمدة في الأرقام والاقتباسات</div>
+    <ul class="colophon__list">
+      <li><a href="https://www.weforum.org/events/the-davos-agenda-2021/sessions/special-address-by-g20-head-of-state-government-30252a93fc/">الكلمة الخاصة لجلالة الملك عبدالله الثاني — أجندة دافوس 2021، المنتدى الاقتصادي العالمي</a></li>
+      <li><a href="https://www.thenationalnews.com/mena/jordan/jordan-s-king-abdullah-tells-davos-that-protecting-refugees-is-a-global-responsibility-1.1155522">تغطية The National لكلمة دافوس حول اللاجئين كمسؤولية عالمية</a></li>
+      <li><a href="https://jordantimes.com/news/local/king-delivers-special-address-wef-davos-agenda">Jordan Times — تفاصيل الكلمة الخاصة في أجندة دافوس</a></li>
+      <li><a href="https://petra.gov.jo/Include/InnerPage.jsp?ID=80598&amp;lang=en&amp;name=en_news">وكالة بترا — مشاركة سمو ولي العهد في دافوس وتركيزها على الاستثمار والتكنولوجيا والشباب</a></li>
+      <li><a href="https://www.weforum.org/meetings/world-economic-forum-on-the-middle-east-and-north-africa/about/">المنتدى الاقتصادي العالمي — نسخة الشرق الأوسط وشمال إفريقيا واستضافات البحر الميت</a></li>
+    </ul>
+    <p>
+      وثيقة عمل داخلية لأغراض إعداد العروض والرسائل. ليست وثيقة رسمية صادرة عن أي جهة حكومية أردنية،
+      ولا تمثّل موقفًا رسميًا. الأرقام الموثّقة أعلاه مرتبطة بمصادرها؛ وما عداها يحتاج تحديثًا قبل الاستخدام.
+    </p>
+  </footer>
+
+</div>
+
+<script>
+  document.querySelectorAll(".bite__copy").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var line = button.parentElement.querySelector(".bite__text");
+      if (!line || !navigator.clipboard) return;
+      navigator.clipboard.writeText(line.textContent.trim()).then(function () {
+        button.textContent = "تم النسخ";
+        button.dataset.copied = "true";
+        window.setTimeout(function () {
+          button.textContent = "نسخ";
+          button.dataset.copied = "false";
+        }, 1600);
+      });
+    });
+  });
+</script>
