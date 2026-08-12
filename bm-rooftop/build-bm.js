@@ -14,12 +14,6 @@ const C = Object.assign({}, L.C, {
 });
 const ACC = C.red;   // section-marker accent for this deck
 
-/* BM marks — reconstruction, see tools/build_bm_mark.py. Swap these two files
-   for the official artwork and every placement below picks it up. */
-const BM_LOCKUP = "img/bm-lockup.png", BM_CAN = "img/bm-can.png";
-const lockH = w => w / 0.848;   // 2122 x 2501
-const canW  = h => h * 0.3142; // 793 x 2524, cropped to bbox
-
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE";
 pres.author = "DMS — Disruptive Media Studios";
@@ -50,7 +44,9 @@ function foot(s, num) {
   s.addText("SPONSORSHIP PROPOSAL", { x: W - M - 4.6, y: 0.56, w: 4.6, h: 0.34, margin: 0,
     fontFace: F.head, fontSize: 10.5, bold: true, color: C.white, charSpacing: 2.6,
     align: "right", valign: "middle" });
-  s.addImage({ path: BM_LOCKUP, x: W - M - 1.02, y: 1.02, w: 1.02, h: lockH(1.02) });
+  s.addText("PREPARED FOR BM ENERGY DRINK", { x: W - M - 6.0, y: 0.88, w: 6.0, h: 0.3, margin: 0,
+    fontFace: F.head, fontSize: 9.5, bold: true, color: C.steel, charSpacing: 1.8,
+    align: "right", valign: "middle" });
 
   s.addText("A LIVE PERFORMANCE FILM", { x: M, y: 3.62, w: 8, h: 0.32, margin: 0,
     fontFace: F.head, fontSize: 11, bold: true, color: C.white, charSpacing: 3.4, valign: "middle" });
@@ -321,16 +317,15 @@ function foot(s, num) {
     ["In the frame, never in the way", "Close-ups where it belongs. Wide shots where it is simply there, because of course it is."],
     ["On the end card", "The film carries your name at the front and your mark at the end. Nothing in between has to shout."],
   ];
-  s.addImage({ path: BM_CAN, x: 10.28, y: 1.34, w: canW(5.70), h: 5.70 });
-
   items.forEach(([h, b], i) => {
-    L.numRow(s, i + 1, h, b, M, 2.54 + i * 0.90, 8.9,
-      i % 2 === 0 ? ACC : C.steel, { subY: 0.32, subH: 0.56 });
+    const col = i % 2, row = Math.floor(i / 2);
+    L.numRow(s, i + 1, h, b, M + col * 5.85, 2.92 + row * 1.42, 5.5,
+      col === 0 ? ACC : C.steel, { subY: 0.33, subH: 0.9 });
   });
 
   s.addText("This is the difference between a film with your logo on it and a film that is yours.", {
-    x: M, y: 6.30, w: 8.9, h: 0.56, margin: 0, fontFace: F.head, fontSize: 14.5, bold: true,
-    color: ACC, lineSpacing: 20 });
+    x: M, y: 5.92, w: CW, h: 0.6, margin: 0, fontFace: F.head, fontSize: 15, bold: true,
+    color: ACC, lineSpacing: 21 });
   foot(s, n);
   s.addNotes("Four items, read fast. The detail is the point — it shows you have already thought about how the can gets into the frame without wrecking the film.");
 }
@@ -488,7 +483,10 @@ function foot(s, num) {
   const s = S(); L.bg(s, C.ink);
   L.image(s, "img/night_vv.jpg");
 
-  s.addImage({ path: BM_LOCKUP, x: M, y: 0.92, w: 1.48, h: lockH(1.48) });
+  s.addText("BM", { x: M - 0.04, y: 1.10, w: 4.0, h: 0.92, margin: 0, fontFace: F.head,
+    fontSize: 54, bold: true, color: C.white, charSpacing: 1, valign: "middle" });
+  s.addText("KING OF POWER", { x: M, y: 2.02, w: 5.4, h: 0.32, margin: 0, fontFace: F.head,
+    fontSize: 11, bold: true, color: ACC, charSpacing: 3.2 });
 
   L.statement(s, [
     { text: "One rooftop. One night. Six songs.\n", options: { color: C.greyL, fontSize: 25 } },
