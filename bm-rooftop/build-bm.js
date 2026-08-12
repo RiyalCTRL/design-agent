@@ -60,7 +60,7 @@ function foot(s, num) {
   s.addText("Presented by DMS — Disruptive Media Studios", { x: M, y: 6.64, w: 9.4, h: 0.34, margin: 0,
     fontFace: F.body, fontSize: 11, color: C.grey, valign: "middle" });
   L.motif(s, "half", "red", 0, 4.98, 0.30, 0.60);
-  s.addNotes("Short version, fifteen slides. “Season One” is deliberate — it sets up the multi-artist series without pitching it yet.");
+  s.addNotes("Short version, seventeen slides. “Season One” is deliberate — it sets up the multi-artist series without pitching it yet.");
 }
 
 /* ══ 02 · THE HOOK — their own line ══════════════════════════════════════ */
@@ -357,6 +357,32 @@ function foot(s, num) {
   s.addNotes("Do not read the list. Say “one shoot, seven deliverables” and move.");
 }
 
+/* ══ 12b · THE RETURN — business case ════════════════════════════════════ */
+{
+  const s = S(); L.bg(s, C.ink);
+  L.kicker(s, "The return", M, 0.78, ACC);
+  L.title(s, "One production cost.\nNot a media habit.", M, 1.14, { fontSize: 32, h: 1.35, lineSpacing: 42 });
+
+  const rows = [
+    ["You stop renting reach", "A campaign ends the day the budget does. This is an asset you own, re-cut and re-release for years — the second year costs nothing and is worth more."],
+    ["You reach the people advertising cannot", "Young, mobile-first, ad-avoidant. They skip pre-roll. They do not skip music they like, and they send it to someone."],
+    ["It works on the trade, not just the shelf", "A distributor will not remember a price promotion. He will remember that BM made the thing everyone is sending each other — and that is the conversation that wins cooler doors and facings."],
+  ];
+  rows.forEach(([h, b], i) => {
+    L.numRow(s, i + 1, h, b, M, 2.72 + i * 1.16, CW, i === 1 ? C.steel : ACC,
+      { subY: 0.33, subH: 0.78, headSize: 16, subSize: 12.5 });
+  });
+
+  L.rect(s, M, 6.16, CW, 0.88, C.ink2);
+  s.addText("HOW WE WILL KNOW IT WORKED", { x: M + 0.42, y: 6.26, w: 4.2, h: 0.28, margin: 0,
+    fontFace: F.head, fontSize: 9.5, bold: true, color: ACC, charSpacing: 2 });
+  s.addText("Baseline agreed before launch · 90-day targets for the film and the cuts set jointly at greenlight · brand-recall check in Jordan, before and after · artist-channel posts written into the contract.", {
+    x: M + 0.42, y: 6.54, w: CW - 0.84, h: 0.42, margin: 0, fontFace: F.body, fontSize: 11.5,
+    color: C.greyL, lineSpacing: 15, valign: "top" });
+  foot(s, n);
+  s.addNotes("If he asks for a forecast, do not invent one. Say the targets get set against his own baseline at greenlight — a number promised in a pitch is worth nothing to either of us.");
+}
+
 /* ══ 12 · LEVELS OF INVOLVEMENT — no figures ═════════════════════════════ */
 {
   const s = S(); L.bg(s, C.ink);
@@ -390,6 +416,30 @@ function foot(s, num) {
     bold: true, color: C.white, valign: "middle" });
   foot(s, n);
   s.addNotes("Pricing comes after interest in the concept, not before it. If he asks directly, say the shape of the budget follows the level and offer to come back within the week — refusing outright twice looks like a game.");
+}
+
+/* ══ 14b · WHO IS BUILDING IT ════════════════════════════════════════════ */
+{
+  const s = S(); L.bg(s, C.ink);
+  L.kicker(s, "Who is building it", M, 0.78, C.lime);
+  L.title(s, "The people who\nwill actually make it.", M, 1.14, { fontSize: 32, h: 1.35, lineSpacing: 42 });
+
+  const sx = M, sw = 2.88;
+  L.stat(s, "+1,000", "talents across\nthe region",  sx + sw * 0, 2.92, sw - 0.25, C.white, { size: 42 });
+  L.stat(s, "+50",    "exclusive\ntalents",          sx + sw * 1, 2.92, sw - 0.25, C.lime,  { size: 42 });
+  L.stat(s, "+100M",  "combined\nfollowers",         sx + sw * 2, 2.92, sw - 0.25, C.white, { size: 42 });
+  L.stat(s, "+300M",  "combined\nreach",             sx + sw * 3, 2.92, sw - 0.25, C.lime,  { size: 42 });
+
+  L.body(s, "Founded in Amman in 2021. A full in-house studio — music videos, brand films, photography and motion — plus exclusive regional talent and event production under one roof. The film, the music, the stills and the rollout are made by the same people, in the same building.",
+    M, 4.62, CW, { fontSize: 15, h: 1.12, color: C.greyL });
+
+  L.rect(s, M, 5.92, CW, 0.68, C.ink2);
+  s.addText("70+ brands   ·   8+ sectors   ·   20+ media features   ·   No outsourcing, no markup", {
+    x: M + 0.42, y: 5.92, w: CW - 0.84, h: 0.68, margin: 0, fontFace: F.head, fontSize: 14,
+    bold: true, color: C.white, valign: "middle" });
+  L.source(s, "DMS network figures, June 2026.", 6.66);
+  foot(s, n);
+  s.addNotes("This is the only slide that is about us. Keep it short — capability risk is what a first-time buyer of branded content is actually worried about, and the answer is that nothing leaves the building.");
 }
 
 /* ══ 13 · WHY NOW ════════════════════════════════════════════════════════ */

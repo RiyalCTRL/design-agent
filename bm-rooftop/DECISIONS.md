@@ -151,6 +151,20 @@ rather than overlaying a rectangle.
    read as Western rather than Amman. The "reference imagery only" disclaimer is on
    slide 9. Amman-specific references would sell the look better than the paragraph does.
 
+## 11. The business case and credentials slides were added late, on request
+
+The deck ran 15 slides without them. Two gaps were raised in review and left open
+deliberately for a *short* deck, then added when the client asked:
+
+- **Slide 13, "The return."** Deliberately carries **no forecast**. Targets get set
+  against BM's own baseline at greenlight, not promised in a pitch — inventing a view
+  count would be the same class of error as the Monster claim. If asked for a number,
+  the speaker note says to decline and explain why.
+- **Slide 15, "Who is building it."** Capability risk is usually a bigger blocker than
+  price for a first-time buyer of branded content. Figures are DMS network figures,
+  June 2026, carried over from the long deck. It is the one slide that uses DMS lime
+  rather than BM red — a deliberate beat before returning to the client's colour.
+
 ## Next deliverable
 
 A separate deck pitching the multi-artist **series**. Season One framing and The

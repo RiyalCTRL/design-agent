@@ -1,7 +1,7 @@
 # BM ROOFTOP — sponsorship deck
 
 Live performance film pitched to **BM Energy Drink** (Defaf Al-Nahrayn Company, Amman).
-Season One: Noel Kharman. 15 slides, built with `pptxgenjs`.
+Season One: Noel Kharman. 17 slides, built with `pptxgenjs`.
 
 Matrix is deliberately **not** in this deck — it is BM-only.
 
